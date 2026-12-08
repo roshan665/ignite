@@ -1,0 +1,833 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Ignite HackSprint 2K26, an 8-hour intra-college hackathon at IES College of Technology.">
+  <title>Ignite HackSprint 2K26 — Code. Compete. Ignite.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-void': '#0B1220',
+        'neon-cyan': '#4ABBC8',
+        'electric-blue': '#3277B5',
+        'cyber-violet': '#5D5596',
+        'flame-orange': '#C9783F',
+        'flame-gold': '#D6A75C',
+        'primary': '#70CCD6',
+        'on-primary': '#08232A',
+        'primary-container': '#378D9D',
+        'on-primary-container': '#071B20',
+        'secondary': '#B3C4D8',
+        'on-secondary': '#142338',
+        'secondary-container': '#31577A',
+        'on-secondary-container': '#F7FAFC',
+        'tertiary': '#BEB2D5',
+        'on-tertiary': '#29223A',
+        'tertiary-container': '#655A7D',
+        'on-tertiary-container': '#F7F4FC',
+        'surface': '#0B1220',
+        'on-surface': '#F1F5F9',
+        'surface-dim': '#080D16',
+        'surface-bright': '#283548',
+        'surface-container-lowest': '#080D16',
+        'surface-container-low': '#101A28',
+        'surface-container': '#152234',
+        'surface-container-high': '#1C2B3F',
+        'surface-container-highest': '#26364A',
+        'on-surface-variant': '#A5B2C1',
+        'outline': '#738298',
+        'outline-variant': '#2C3B4F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '44px', letterSpacing: '1px', fontWeight: '700' }],
+        'mono-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .page-background {
+      background-color: #0B1220;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(54, 105, 135, 0.16), transparent 58%);
+    }
+
+    .hud-btn {
+      border-radius: 8px;
+    }
+
+    .hud-panel {
+      border-radius: 12px;
+      background: rgba(148, 163, 184, 0.16);
+      padding: 1px;
+    }
+
+    .hud-panel-inner {
+      border-radius: 11px;
+      background: #101A28;
+    }
+
+    .hud-panel-flame {
+      border-radius: 12px;
+      background: rgba(214, 167, 92, 0.38);
+      padding: 1px;
+    }
+
+    .hud-box-sm {
+      border-radius: 9px;
+      background: rgba(148, 163, 184, 0.18);
+      padding: 1px;
+    }
+
+    .hud-box-sm-inner {
+      border-radius: 8px;
+      background: #101A28;
+    }
+
+    .glow-flame {
+      box-shadow: none;
+    }
+
+    .glow-cyan {
+      box-shadow: none;
+    }
+
+    .hud-panel:hover {
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .hud-btn.bg-gradient-to-r {
+      border-color: #70CCD6;
+      background-color: #70CCD6;
+      background-image: none;
+      color: #08232A;
+    }
+
+    .hud-btn.bg-gradient-to-r:hover {
+      background-color: #8AD8E0;
+    }
+
+    .hud-btn.uppercase,
+    .view-ps-btn.uppercase {
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    h1.uppercase,
+    h2.uppercase,
+    h3.uppercase {
+      text-transform: none;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 640px) {
+      #hero .rounded-full {
+        border-radius: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen page-background relative overflow-x-hidden flex flex-col">
+
+    <!-- 1. STICKY NAVBAR -->
+    <header class="sticky top-0 z-50 border-b border-outline-variant/50 bg-surface/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl h-20 flex items-center justify-between gap-md">
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan rounded-sm">
+          <img src="./ignite_hacksprint_2k26_logo_transparent.png" alt="Ignite HackSprint 2K26" class="h-20 w-auto object-contain">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-lg">
+          <a href="#about" class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">About</a>
+          <a href="#themes" class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Themes</a>
+          <a href="#perks" class="text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Perks</a>
+        </nav>
+
+        <!-- Right CTA + Mobile Toggle -->
+        <div class="flex items-center gap-sm shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdOjENsjtKbJ_YSuKGZIPJnIzVxfVgDUVCPKNeb0OS9C8SqBg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hud-btn glow-flame whitespace-nowrap bg-gradient-to-r from-electric-blue to-cyber-violet border border-neon-cyan/60 text-on-secondary-container px-lg py-md font-headline text-label-lg uppercase transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            <span data-design-text-token="label-lg">Register Now</span>
+          </a>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenuDrawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant bg-surface-container text-on-surface hover:border-neon-cyan hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenuDrawer" class="hidden md:hidden border-t border-outline-variant/50 bg-surface-container-low/95 backdrop-blur-md px-md py-md">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-sm">
+          <a href="#about" class="mobile-nav-link py-sm px-md rounded-sm text-body-md text-on-surface hover:bg-surface-container-high hover:text-primary">About</a>
+          <a href="#themes" class="mobile-nav-link py-sm px-md rounded-sm text-body-md text-on-surface hover:bg-surface-container-high hover:text-primary">Themes</a>
+          <a href="#perks" class="mobile-nav-link py-sm px-md rounded-sm text-body-md text-on-surface hover:bg-surface-container-high hover:text-primary">Perks</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section id="hero" class="relative py-2xl md:py-section border-b border-outline-variant/30 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl relative z-10 flex flex-col items-center text-center gap-lg">
+          <!-- Ignition Spark Tag -->
+          <div class="inline-flex items-center gap-sm px-md py-xs rounded-full border border-flame-orange/50 bg-surface-container-low/90">
+            <span class="material-symbols-outlined text-flame-gold text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+            <span class="font-mono text-label-sm text-flame-gold uppercase tracking-wider">8-hour intra-college hackathon</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight text-balance">
+            Ignite HackSprint 2K26
+          </h1>
+
+          <!-- Tagline -->
+          <p class="font-headline text-title-lg md:text-headline-md text-on-surface tracking-wide">
+            Code. Compete. Ignite.
+          </p>
+
+          <!-- Details Row -->
+          <div class="flex flex-wrap items-center justify-center gap-sm md:gap-md px-lg py-sm rounded-full border border-outline-variant/60 bg-surface-container-low/80 backdrop-blur-sm text-body-sm md:text-body-md text-on-surface-variant">
+            <span class="inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">calendar_month</span>
+              <span>22-12-2026</span>
+            </span>
+            <span class="text-outline hidden sm:inline" aria-hidden="true">|</span>
+            <span class="inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">location_on</span>
+              <span>IES College of Technology</span>
+            </span>
+            <span class="text-outline hidden sm:inline" aria-hidden="true">|</span>
+            <span class="inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">school</span>
+              <span>IES UNIVERSITY</span>
+            </span>
+          </div>
+
+          <!-- Hero CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-md pt-xs">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdOjENsjtKbJ_YSuKGZIPJnIzVxfVgDUVCPKNeb0OS9C8SqBg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hud-btn glow-flame bg-gradient-to-r from-electric-blue to-cyber-violet border border-neon-cyan/60 text-on-secondary-container px-xl py-md font-headline text-label-lg uppercase transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+              <span data-design-text-token="label-lg">Register Now</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#themes" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hud-btn border border-neon-cyan bg-surface-container-low/80 text-primary px-xl py-md font-headline text-label-lg uppercase transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:glow-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+              <span data-design-text-token="label-lg">View Themes</span>
+            </a>
+          </div>
+
+          <!-- Event Countdown -->
+          <div class="w-full max-w-2xl pt-md">
+            <p class="font-mono text-label-sm text-on-surface-variant uppercase tracking-widest mb-sm">Sprint Launch Countdown</p>
+            <div class="grid grid-cols-4 gap-sm sm:gap-md" role="timer" aria-live="off">
+              <div class="hud-box-sm">
+                <div class="hud-box-sm-inner py-md px-sm flex flex-col items-center">
+                  <span id="cdDays" class="font-mono text-mono-lg-mobile md:text-mono-lg text-primary tabular-nums">102</span>
+                  <span class="font-mono text-label-sm text-on-surface-variant uppercase">Days</span>
+                </div>
+              </div>
+              <div class="hud-box-sm">
+                <div class="hud-box-sm-inner py-md px-sm flex flex-col items-center">
+                  <span id="cdHours" class="font-mono text-mono-lg-mobile md:text-mono-lg text-primary tabular-nums">08</span>
+                  <span class="font-mono text-label-sm text-on-surface-variant uppercase">Hours</span>
+                </div>
+              </div>
+              <div class="hud-box-sm">
+                <div class="hud-box-sm-inner py-md px-sm flex flex-col items-center">
+                  <span id="cdMinutes" class="font-mono text-mono-lg-mobile md:text-mono-lg text-primary tabular-nums">45</span>
+                  <span class="font-mono text-label-sm text-on-surface-variant uppercase">Minutes</span>
+                </div>
+              </div>
+              <div class="hud-box-sm">
+                <div class="hud-box-sm-inner py-md px-sm flex flex-col items-center">
+                  <span id="cdSeconds" class="font-mono text-mono-lg-mobile md:text-mono-lg text-flame-gold tabular-nums">30</span>
+                  <span class="font-mono text-label-sm text-on-surface-variant uppercase">Seconds</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ABOUT SECTION -->
+      <section id="about" class="py-2xl md:py-section border-b border-outline-variant/30">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col gap-xl">
+          <div class="max-w-3xl mx-auto text-center flex flex-col gap-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">About the Sprint</h2>
+            <p class="text-body-lg text-on-surface-variant text-pretty">
+              Ignite HackSprint 2K26 brings together student developers, designers, and problem-solvers for an intensive 8-hour build sprint. Form a team of up to four, tackle real-world challenges across seven tracks, and present your prototype to the judges.
+            </p>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md lg:gap-lg items-stretch">
+            <article class="hud-panel">
+              <div class="hud-panel-inner p-lg h-full flex flex-col items-center text-center justify-center gap-xs">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">hub</span>
+                <span class="font-headline text-headline-md text-on-surface tabular-nums">7 Themes</span>
+                <span class="text-body-sm text-on-surface-variant">Curated Tracks</span>
+              </div>
+            </article>
+            <article class="hud-panel">
+              <div class="hud-panel-inner p-lg h-full flex flex-col items-center text-center justify-center gap-xs">
+                <span class="material-symbols-outlined text-flame-gold text-headline-md" aria-hidden="true">emoji_events</span>
+                <span class="font-headline text-headline-md text-flame-gold tabular-nums">Certificates &amp; Goodies</span>
+                <span class="text-body-sm text-on-surface-variant">For event participants</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. THEMES AND PROBLEM STATEMENTS (MAIN SECTION) -->
+      <section id="themes" class="py-2xl md:py-section border-b border-outline-variant/30">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col gap-xl">
+          <div class="max-w-3xl mx-auto text-center flex flex-col gap-sm">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">Themes &amp; Problem Statements</h2>
+            <p class="text-body-md text-on-surface-variant text-pretty">
+              Choose one of seven challenge tracks. Inspect sample problem statements below or open the full brief for any track.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+            <!-- Theme 1: Smart Campus -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hud-panel transition-transform duration-state-change ease-state-change hover:-translate-y-1">
+              <div class="hud-panel-inner p-lg h-full flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-start gap-md">
+                    <div class="w-11 h-11 shrink-0 rounded bg-surface-container-high border border-neon-cyan/40 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+                    </div>
+                    <div>
+                      <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Smart Campus</h3>
+                      <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Streamline daily student life with connected campus systems.</p>
+                    </div>
+                  </header>
+                  <ul class="flex flex-col gap-xs text-body-md text-on-surface-variant list-disc pl-5">
+                    <li><span data-design-text-token="body-md">Attendance and timetable app</span></li>
+                    <li><span data-design-text-token="body-md">Canteen pre-ordering</span></li>
+                    <li><span data-design-text-token="body-md">Library seat booking</span></li>
+                  </ul>
+                </div>
+                <footer class="pt-sm border-t border-outline-variant/50">
+                  <button type="button" data-theme-id="smart-campus" class="view-ps-btn w-full py-sm px-md rounded-sm border border-neon-cyan/50 bg-surface-container text-primary font-headline text-label-md uppercase transition-colors duration-state-change hover:border-neon-cyan hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                    <span data-design-text-token="label-md">View Problem Statements</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Theme 2: Sustainability and Environment -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hud-panel transition-transform duration-state-change ease-state-change hover:-translate-y-1">
+              <div class="hud-panel-inner p-lg h-full flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-start gap-md">
+                    <div class="w-11 h-11 shrink-0 rounded bg-surface-container-high border border-neon-cyan/40 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
+                    </div>
+                    <div>
+                      <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Sustainability and Environment</h3>
+                      <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Build measurable tools for cleaner, low-waste communities.</p>
+                    </div>
+                  </header>
+                  <ul class="flex flex-col gap-xs text-body-md text-on-surface-variant list-disc pl-5">
+                    <li><span data-design-text-token="body-md">Waste segregation tracker</span></li>
+                    <li><span data-design-text-token="body-md">Hostel energy monitor</span></li>
+                    <li><span data-design-text-token="body-md">Carbon footprint calculator</span></li>
+                  </ul>
+                </div>
+                <footer class="pt-sm border-t border-outline-variant/50">
+                  <button type="button" data-theme-id="sustainability" class="view-ps-btn w-full py-sm px-md rounded-sm border border-neon-cyan/50 bg-surface-container text-primary font-headline text-label-md uppercase transition-colors duration-state-change hover:border-neon-cyan hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                    <span data-design-text-token="label-md">View Problem Statements</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Theme 3: Healthcare and Wellness -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hud-panel transition-transform duration-state-change ease-state-change hover:-translate-y-1">
+              <div class="hud-panel-inner p-lg h-full flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-start gap-md">
+                    <div class="w-11 h-11 shrink-0 rounded bg-surface-container-high border border-neon-cyan/40 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">health_and_safety</span>
+                    </div>
+                    <div>
+                      <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Healthcare and Wellness</h3>
+                      <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expand accessible mental and physical care for students and families.</p>
+                    </div>
+                  </header>
+                  <ul class="flex flex-col gap-xs text-body-md text-on-surface-variant list-disc pl-5">
+                    <li><span data-design-text-token="body-md">Peer counseling platform</span></li>
+                    <li><span data-design-text-token="body-md">Medicine reminders for rural areas</span></li>
+                    <li><span data-design-text-token="body-md">Student fitness tracker</span></li>
+                  </ul>
+                </div>
+                <footer class="pt-sm border-t border-outline-variant/50">
+                  <button type="button" data-theme-id="healthcare" class="view-ps-btn w-full py-sm px-md rounded-sm border border-neon-cyan/50 bg-surface-container text-primary font-headline text-label-md uppercase transition-colors duration-state-change hover:border-neon-cyan hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                    <span data-design-text-token="label-md">View Problem Statements</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Theme 4: Education Technology -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hud-panel transition-transform duration-state-change ease-state-change hover:-translate-y-1">
+              <div class="hud-panel-inner p-lg h-full flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-start gap-md">
+                    <div class="w-11 h-11 shrink-0 rounded bg-surface-container-high border border-neon-cyan/40 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_stories</span>
+                    </div>
+                    <div>
+                      <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Education Technology</h3>
+                      <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Make learning adaptive, collaborative, and inclusive for every learner.</p>
+                    </div>
+                  </header>
+                  <ul class="flex flex-col gap-xs text-body-md text-on-surface-variant list-disc pl-5">
+                    <li><span data-design-text-token="body-md">AI study planner</span></li>
+                    <li><span data-design-text-token="body-md">Peer doubt-solving platform</span></li>
+                    <li><span data-design-text-token="body-md">Accessibility tools for students</span></li>
+                  </ul>
+                </div>
+                <footer class="pt-sm border-t border-outline-variant/50">
+                  <button type="button" data-theme-id="edtech" class="view-ps-btn w-full py-sm px-md rounded-sm border border-neon-cyan/50 bg-surface-container text-primary font-headline text-label-md uppercase transition-colors duration-state-change hover:border-neon-cyan hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                    <span data-design-text-token="label-md">View Problem Statements</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Theme 5: Agriculture and Rural Development -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hud-panel transition-transform duration-state-change ease-state-change hover:-translate-y-1">
+              <div class="hud-panel-inner p-lg h-full flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-start gap-md">
+                    <div class="w-11 h-11 shrink-0 rounded bg-surface-container-high border border-neon-cyan/40 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">agriculture</span>
+                    </div>
+                    <div>
+                      <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Agriculture and Rural Development</h3>
+                      <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Empower farmers and rural towns with timely, localized insights.</p>
+                    </div>
+                  </header>
+                  <ul class="flex flex-col gap-xs text-body-md text-on-surface-variant list-disc pl-5">
+                    <li><span data-design-text-token="body-md">Crop disease detection</span></li>
+                    <li><span data-design-text-token="body-md">Mandi price tracker</span></li>
+                    <li><span data-design-text-token="body-md">Weather alerts in local languages</span></li>
+                  </ul>
+                </div>
+                <footer class="pt-sm border-t border-outline-variant/50">
+                  <button type="button" data-theme-id="agriculture" class="view-ps-btn w-full py-sm px-md rounded-sm border border-neon-cyan/50 bg-surface-container text-primary font-headline text-label-md uppercase transition-colors duration-state-change hover:border-neon-cyan hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                    <span data-design-text-token="label-md">View Problem Statements</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Theme 6: Safety and Smart Cities -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hud-panel transition-transform duration-state-change ease-state-change hover:-translate-y-1">
+              <div class="hud-panel-inner p-lg h-full flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-start gap-md">
+                    <div class="w-11 h-11 shrink-0 rounded bg-surface-container-high border border-neon-cyan/40 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield</span>
+                    </div>
+                    <div>
+                      <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Safety and Smart Cities</h3>
+                      <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Strengthen urban mobility, emergency response, and citizen safety.</p>
+                    </div>
+                  </header>
+                  <ul class="flex flex-col gap-xs text-body-md text-on-surface-variant list-disc pl-5">
+                    <li><span data-design-text-token="body-md">Women&#39;s safety app</span></li>
+                    <li><span data-design-text-token="body-md">Public transport tracker</span></li>
+                    <li><span data-design-text-token="body-md">Disaster alert system</span></li>
+                  </ul>
+                </div>
+                <footer class="pt-sm border-t border-outline-variant/50">
+                  <button type="button" data-theme-id="safety" class="view-ps-btn w-full py-sm px-md rounded-sm border border-neon-cyan/50 bg-surface-container text-primary font-headline text-label-md uppercase transition-colors duration-state-change hover:border-neon-cyan hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                    <span data-design-text-token="label-md">View Problem Statements</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Theme 7: AI and Open Innovation (spans full width on lg or centered) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hud-panel md:col-span-2 lg:col-span-3 transition-transform duration-state-change ease-state-change hover:-translate-y-1">
+              <div class="hud-panel-inner p-lg h-full flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+                <div class="flex flex-col gap-md flex-1">
+                  <header class="flex items-start gap-md">
+                    <div class="w-11 h-11 shrink-0 rounded bg-surface-container-high border border-neon-cyan/40 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">psychology</span>
+                    </div>
+                    <div>
+                      <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">AI and Open Innovation</h3>
+                      <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Push boundaries with applied artificial intelligence or pitch any original breakthrough.</p>
+                    </div>
+                  </header>
+                  <ul class="grid grid-cols-1 md:grid-cols-3 gap-sm text-body-md text-on-surface-variant list-disc pl-5">
+                    <li><span data-design-text-token="body-md">Generative AI for real-world problems</span></li>
+                    <li><span data-design-text-token="body-md">Open track for any idea</span></li>
+                    <li><span data-design-text-token="body-md">Intelligent civic workflow automation</span></li>
+                  </ul>
+                </div>
+                <footer class="lg:w-72 shrink-0">
+                  <button type="button" data-theme-id="ai-open" class="view-ps-btn w-full py-md px-md rounded-sm border border-neon-cyan/50 bg-surface-container text-primary font-headline text-label-md uppercase transition-colors duration-state-change hover:border-neon-cyan hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                    <span data-design-text-token="label-md">View Problem Statements</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PARTICIPANT PERKS SECTION -->
+      <section id="perks" class="py-2xl md:py-section border-b border-outline-variant/30">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col gap-xl">
+          <div class="max-w-3xl mx-auto text-center flex flex-col gap-sm">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">Certificates &amp; Goodies</h2>
+            <p class="text-body-md text-on-surface-variant">Every participant will receive a certificate and event goodies.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+            <article class="hud-panel">
+              <div class="hud-panel-inner p-xl h-full flex flex-col items-center text-center justify-center gap-md">
+                <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">workspace_premium</span>
+                <h3 class="font-headline text-headline-md text-on-surface">Participation Certificates</h3>
+                <p class="text-body-md text-on-surface-variant">A certificate for every participant to recognize their contribution to the hackathon.</p>
+              </div>
+            </article>
+            <article class="hud-panel-flame">
+              <div class="hud-panel-inner p-xl h-full flex flex-col items-center text-center justify-center gap-md">
+                <span class="material-symbols-outlined text-flame-gold text-headline-lg" aria-hidden="true">redeem</span>
+                <h3 class="font-headline text-headline-md text-on-surface">Event Goodies</h3>
+                <p class="text-body-md text-on-surface-variant">Take home event goodies as a memento of your Ignite HackSprint experience.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. REGISTRATION SECTION -->
+      <section id="register" class="py-2xl md:py-section border-b border-outline-variant/30">
+        <div class="max-w-3xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col gap-xl">
+          <div class="text-center flex flex-col gap-sm">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">Team Registration</h2>
+            <p class="text-body-md text-on-surface-variant">Register your team for Ignite HackSprint 2K26 using our online registration form.</p>
+          </div>
+          <div class="flex justify-center">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdOjENsjtKbJ_YSuKGZIPJnIzVxfVgDUVCPKNeb0OS9C8SqBg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="hud-btn glow-flame bg-gradient-to-r from-electric-blue to-cyber-violet border border-neon-cyan/60 text-on-secondary-container px-xl py-md font-headline text-label-lg uppercase transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+              Register Your Team
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="border-t border-outline-variant/60 bg-surface-dim py-xl">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col gap-lg">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-start">
+          <!-- Brand -->
+          <div class="flex flex-col gap-sm">
+            <img src="./ignite_hacksprint_2k26_logo_transparent.png" alt="Ignite HackSprint 2K26" class="h-16 w-auto object-contain object-left">
+            <p class="text-body-sm text-on-surface-variant">Code. Compete. Ignite. Hosted by IES UNIVERSITY at IES College of Technology.</p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-headline text-label-lg text-primary uppercase mb-xs">Quick Links</h3>
+            <div class="flex flex-wrap gap-x-lg gap-y-xs text-body-sm text-on-surface-variant">
+              <a href="#about" class="hover:text-primary">About</a>
+              <a href="#themes" class="hover:text-primary">Themes</a>
+              <a href="#perks" class="hover:text-primary">Certificates &amp; Goodies</a>
+              <a href="#register" class="hover:text-primary">Register</a>
+            </div>
+          </div>
+
+          <!-- Contact & Socials -->
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-headline text-label-lg text-primary uppercase mb-xs">Contact Organizers</h3>
+            <p class="text-body-sm text-on-surface-variant">contact.roshansahani@gmail.com</p>
+            <p class="text-body-sm text-on-surface-variant">+91 8099008926</p>
+            <div class="flex items-center gap-sm pt-xs">
+              <a href="#register" aria-label="GitHub" class="w-9 h-9 rounded-sm border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:border-neon-cyan hover:text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+              </a>
+              <a href="#register" aria-label="Community Discord" class="w-9 h-9 rounded-sm border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:border-neon-cyan hover:text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+              </a>
+              <a href="#register" aria-label="Share Event" class="w-9 h-9 rounded-sm border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:border-neon-cyan hover:text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant/40 pt-md text-center text-body-sm text-on-surface-variant">
+          © 2026 Ignite HackSprint | IES UNIVERSITY
+        </div>
+      </div>
+    </footer>
+
+    <!-- Problem Statement Detail Modal -->
+    <div id="psModal" role="dialog" aria-modal="true" aria-labelledby="psModalTitle" class="hidden fixed inset-0 z-50 bg-surface-dim/80 backdrop-blur-sm flex items-center justify-center p-md">
+      <div class="hud-panel w-full max-w-xl">
+        <div class="hud-panel-inner p-lg sm:p-xl flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div>
+              <span class="font-mono text-label-sm text-primary uppercase">Track Problem Statements</span>
+              <h3 id="psModalTitle" class="font-headline text-headline-md text-on-surface mt-xs">Theme</h3>
+            </div>
+            <button id="closePsModal" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant bg-surface-container text-on-surface hover:border-neon-cyan hover:text-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p id="psModalDesc" class="text-body-md text-on-surface-variant"></p>
+          <ul id="psModalList" class="flex flex-col gap-sm text-body-md text-on-surface list-disc pl-5"></ul>
+          <div class="pt-md border-t border-outline-variant/50 flex justify-end gap-sm">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdOjENsjtKbJ_YSuKGZIPJnIzVxfVgDUVCPKNeb0OS9C8SqBg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="hud-btn glow-flame bg-gradient-to-r from-electric-blue to-cyber-violet border border-neon-cyan/60 text-on-secondary-container px-lg py-sm font-headline text-label-md uppercase">
+              Select Theme &amp; Register
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+      if (mobileMenuBtn && mobileMenuDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = !mobileMenuDrawer.classList.contains('hidden');
+          mobileMenuDrawer.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenuDrawer.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Live Countdown Timer to December 22, 2026
+      const targetTime = new Date('2026-12-22T09:00:00').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTime - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
+        if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Theme Problem Statements Modal
+      const themeData = {
+        'smart-campus': {
+          title: 'Smart Campus',
+          desc: 'Streamline daily student life with connected campus systems and frictionless digital workflows.',
+          items: [
+            'Attendance and timetable app with real-time room change alerts',
+            'Canteen pre-ordering with queue-time prediction and UPI checkout',
+            'Library seat booking with live occupancy sensors and study-group zones'
+          ]
+        },
+        'sustainability': {
+          title: 'Sustainability and Environment',
+          desc: 'Build measurable tools for cleaner, low-waste communities and campus energy conservation.',
+          items: [
+            'Waste segregation tracker using image classification and bin telemetry',
+            'Hostel energy monitor with per-wing power usage dashboards',
+            'Carbon footprint calculator tailored to student commute and dining habits'
+          ]
+        },
+        'healthcare': {
+          title: 'Healthcare and Wellness',
+          desc: 'Expand accessible mental and physical care for students and underserved communities.',
+          items: [
+            'Peer counseling platform with anonymous triage and counselor scheduling',
+            'Medicine reminders for rural areas via SMS and voice prompts',
+            'Student fitness tracker with adaptive study-break micro-workouts'
+          ]
+        },
+        'edtech': {
+          title: 'Education Technology',
+          desc: 'Make learning adaptive, collaborative, and inclusive for every learner.',
+          items: [
+            'AI study planner that adapts revision schedules to exam dates',
+            'Peer doubt-solving platform with reputation badges and code sandboxes',
+            'Accessibility tools for students including live lecture captioning and screen-reader helpers'
+          ]
+        },
+        'agriculture': {
+          title: 'Agriculture and Rural Development',
+          desc: 'Empower farmers and rural towns with timely, localized insights.',
+          items: [
+            'Crop disease detection from smartphone leaf photos with offline support',
+            'Mandi price tracker comparing nearby wholesale markets in real time',
+            'Weather alerts in local languages with actionable sowing advisories'
+          ]
+        },
+        'safety': {
+          title: 'Safety and Smart Cities',
+          desc: 'Strengthen urban mobility, emergency response, and citizen safety.',
+          items: [
+            "Women's safety app with one-tap SOS, live route sharing, and safe-zone mapping",
+            'Public transport tracker with crowd-sourced bus ETAs and route alerts',
+            'Disaster alert system delivering hyper-local shelter and evacuation guidance'
+          ]
+        },
+        'ai-open': {
+          title: 'AI and Open Innovation',
+          desc: 'Push boundaries with applied artificial intelligence or pitch any original breakthrough.',
+          items: [
+            'Generative AI for real-world problems across productivity, legal aid, or local commerce',
+            'Open track for any original hardware or software idea outside the six core themes',
+            'Intelligent civic workflow automation for local communities'
+          ]
+        }
+      };
+
+      const psModal = document.getElementById('psModal');
+      const psModalTitle = document.getElementById('psModalTitle');
+      const psModalDesc = document.getElementById('psModalDesc');
+      const psModalList = document.getElementById('psModalList');
+      const closePsModal = document.getElementById('closePsModal');
+
+      document.querySelectorAll('.view-ps-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-theme-id');
+          const data = themeData[id];
+          if (!data || !psModal) return;
+          psModalTitle.textContent = data.title;
+          psModalDesc.textContent = data.desc;
+          psModalList.innerHTML = '';
+          data.items.forEach(function (item) {
+            const li = document.createElement('li');
+            li.textContent = item;
+            psModalList.appendChild(li);
+          });
+          psModal.classList.remove('hidden');
+        });
+      });
+
+      if (closePsModal && psModal) {
+        closePsModal.addEventListener('click', function () {
+          psModal.classList.add('hidden');
+        });
+        psModal.addEventListener('click', function (e) {
+          if (e.target === psModal) psModal.classList.add('hidden');
+        });
+      }
+
+    })();
+  </script>
+
+
+</body></html>
